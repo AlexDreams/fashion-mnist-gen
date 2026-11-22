@@ -16,6 +16,8 @@ aucun modèle pré-entraîné ne génère d'images.
 
 ## 2. Architecture
 
+![Schéma des quatre niveaux : chaque générateur reçoit la classe et du bruit, et produit une image 28 × 28 évaluée par le même protocole.](figures/schema_architecture.png)
+
 | Niveau | Modèle | Paramètres | Génération d'une image |
 |---|---|---|---|
 | 0 | VAE conditionnel (MLP, latent de dimension 16) | 551 728 | 1 passe du décodeur |

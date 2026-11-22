@@ -17,7 +17,7 @@ Composant écrit sans framework : le bruitage et l’échantillonnage DDPM/DDIM
 
 ## Résultats finaux
 
-Rapport (3 pages) : [rapport/rapport.pdf](rapport/rapport.pdf), source
+Rapport (4 pages) : [rapport/rapport.pdf](rapport/rapport.pdf), source
 [rapport/rapport.md](rapport/rapport.md). Tableau produit une seule fois par
 `python eval.py` sur la tranche finale (RTX 3060 Laptop, graines 2029–2031,
 guidance 2,0 sur pixels et 3,0 en latent) : [runs/eval_final/results.md](runs/eval_final/results.md),
