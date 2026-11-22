@@ -370,6 +370,13 @@ def sample_generated_images(
         else:
             images = model.sample(batch_labels, generator=random_generator)
         image_batches.append(images)
+        if name in DIFFUSION_MODELS:
+            done = min(start_index + batch_size, labels.shape[0])
+            print(
+                f"  {name} {diffusion_sampler}:{diffusion_steps} seed={seed} : "
+                f"{done}/{labels.shape[0]} images",
+                flush=True,
+            )
     if device.type == "cuda":
         torch.cuda.synchronize(device)
     generation_seconds = time.perf_counter() - start

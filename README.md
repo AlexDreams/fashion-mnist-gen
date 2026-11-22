@@ -15,6 +15,28 @@ petite application interactive.
 Composant écrit sans framework : le bruitage et l’échantillonnage DDPM/DDIM
 (niveaux 2 et 3) ainsi que les boucles d’entraînement.
 
+## Résultats finaux
+
+Rapport (3 pages) : [rapport/rapport.pdf](rapport/rapport.pdf), source
+[rapport/rapport.md](rapport/rapport.md). Tableau produit une seule fois par
+`python eval.py` sur la tranche finale (RTX 3060 Laptop, graines 2029–2031,
+guidance 2,0 sur pixels et 3,0 en latent) : [runs/eval_final/results.md](runs/eval_final/results.md),
+planches d’images dans [runs/eval_final/](runs/eval_final/).
+
+| Niveau | KID Inception ×10³ ↓ | Fashion-KID ↓ | Précision ↑ | Test humain (pris pour vrai) | Temps / image |
+|---|---|---|---|---|---|
+| Vraies images | ≈ 0 | ≈ 0 | 89,2 % | 88 % | — |
+| 0 · VAE | 44,8 ± 0,7 | 107 ± 3 | 73,1 % | 57 % | 0,02 ms |
+| 1 · GAN | 27,8 ± 0,5 | **5,6 ± 0,4** | 91,6 % | 22 % | 0,04 ms |
+| 2 · Diffusion DDPM 1 000 pas | **10,7 ± 0,6** | 41,9 ± 10,1 | **93,5 %** | — | ≈ 0,5 s |
+| 2 · Diffusion DDIM 50 pas | 12,8 ± 0,4 | 30,9 ± 2,0 | 92,8 % | 65 % | 21 ms |
+| 3 · Diffusion latente DDIM 50 pas | 26,1 ± 0,1 | 49,2 ± 1,5 | 88,5 % | **75 %** | 1,9 ms |
+
+Test humain : 3 personnes extérieures au projet, 60 jugements par source
+(± 12 points). Figures du rapport et de la vidéo : [runs/figures/](runs/figures/).
+Les sections « Protocole v2 (CPU) » et « protocole v1 » plus bas sont
+l’historique du développement.
+
 ## Lancer la démo
 
 ```powershell
@@ -68,7 +90,7 @@ d’entraînement est rapporté avec celui du VAE (« + VAE … s » dans le tab
 
 ```powershell
 .\.venv\Scripts\python.exe human_test.py prepare   # une seule fois : 20 images par source
-.\.venv\Scripts\streamlit.exe run app.py --server.address 127.0.0.1  # onglet « Test humain », 5 personnes
+.\.venv\Scripts\streamlit.exe run app.py --server.address 127.0.0.1  # onglet « Test humain » (100 images sur une page)
 .\.venv\Scripts\python.exe human_test.py score     # runs/human_test/results.json
 ```
 
@@ -218,14 +240,14 @@ Exemple de test rapide de la diffusion :
 
 `eval.py` fige le protocole final (tranche réelle 200–299 de chaque classe,
 graines 2029–2031, 100 images par classe) et produit une ligne par niveau, plus
-une ligne par réglage de diffusion (DDPM 1 000, DDIM 50, DDIM 10, guidance
-1,5). Les checkpoints absents sont ignorés avec un avertissement. Résultats :
+une ligne par réglage de diffusion (DDPM 1 000, DDIM 50, DDIM 10), à la
+guidance retenue pour chaque modèle (2,0 sur pixels, 3,0 en latent). Les checkpoints absents sont ignorés avec un avertissement. Résultats :
 `runs/eval_final/results.md` et `results.json`. Pendant les réglages, utiliser
 `python eval.py --dev` (partition de développement). Tout argument de
 `evaluate_protocol.py` peut être ajouté, par exemple `--no-inception-kid` ou
 `--ddpm checkpoints\diffusion_30epochs.pt`.
 
-### Premiers résultats du protocole v2 (CPU, partition de développement)
+### Historique : premiers résultats du protocole v2 (CPU, partition de développement)
 
 Modèles réentraînés sur CPU (graine 42, 20 époques chacun, même machine),
 classifieur de 5 époques (90,3 % en validation). Commande : `python eval.py --dev`.
@@ -263,7 +285,7 @@ générées comme des bottines (`runs/figures/echecs_ldm.png`) ; une guidance de
 corrige visiblement ce cas (`runs/figures/guidance_ldm.png`), à confirmer par le
 balayage de la guidance.
 
-### Comparaison finale de référence (protocole v1)
+### Historique : comparaison de référence (protocole v1)
 
 Comparaison avec 100 images générées par classe et trois graines
 d’échantillonnage. Les trois modèles ont été comparés sur la même tranche du
@@ -294,7 +316,7 @@ facilitent la revue sans devoir télécharger les checkpoints. Les résultats
 finaux initiaux à 10 époques et les résultats de développement à 30 époques
 sont également conservés dans `examples/reference/`.
 
-### Résultats de réglage de la diffusion
+### Historique : réglage de la diffusion
 
 Résultats exploratoires sur la partition de développement (100 images par
 classe, trois graines), avant l’expérience prolongée :
@@ -333,23 +355,3 @@ indiqué avec `--output-dir`. Ils sont ignorés par Git avec les données et les
 poids afin de garder le dépôt léger. Pour reproduire seulement l’évaluation,
 il faut donc fournir les checkpoints séparément; sinon, les commandes
 d’entraînement ci-dessus les régénèrent.
-
-## Proposition de reprise avec le collaborateur
-
-1. Installer l’environnement et lancer les tests.
-2. Examiner les exemples et les résultats; discuter les compromis entre qualité
-   et coût de calcul, ainsi que les limites des métriques actuelles.
-3. Choisir ensemble une extension du niveau 3 qui répond à une limite observée.
-4. Construire l’interface interactive et organiser le test humain à l’aveugle.
-5. Refaire une évaluation finale après avoir gelé les modèles et réglages.
-6. Finaliser le rapport et la vidéo.
-
-Avant de publier une nouvelle comparaison finale, figer le modèle et les
-paramètres. Si le jeu final a déjà été utilisé, choisir un `--final-offset`
-qui réserve de nouvelles images, puis consigner ce choix et les graines dans
-le rapport.
-
-Pour une première revue, les questions prioritaires sont : le protocole et ses
-métriques sont-ils assez clairement justifiés, l’extension choisie répond-elle
-aux limites observées, et quelles améliorations seraient les plus utiles avant
-de construire l’interface ?

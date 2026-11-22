@@ -36,7 +36,7 @@ Pour chacun : image, mesure qui le montre, cause probable, piste de correction.
 
 ### 6. Limites et coût (≈ ¼ page)
 - Un seul entraînement par modèle (la variance des graines d'échantillonnage n'est pas celle des entraînements).
-- 28 × 28, 10 classes ; métriques propres au projet (Fashion-KID, couverture) ; test humain sur 5 personnes.
+- 28 × 28, 10 classes ; métriques propres au projet (Fashion-KID, couverture) ; test humain sur 3 personnes extérieures.
 - Coûts : temps d'entraînement, temps par image (GPU et CPU), paramètres.
 
 ## Vidéo (3 à 5 min), tout dans `streamlit run app.py`

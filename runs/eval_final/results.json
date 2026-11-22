@@ -1,0 +1,3937 @@
+{
+  "protocol_version": 2,
+  "dataset": "Fashion-MNIST official test split",
+  "evaluation_partition": "final",
+  "development_samples_per_class": 100,
+  "final_offset": 100,
+  "evaluated_real_indices_per_class": [
+    200,
+    299
+  ],
+  "real_test_subset_seed": 2026,
+  "feature_extractor": "Frozen FashionClassifier penultimate 128-D features",
+  "kid_definition": "Unbiased cubic polynomial-kernel MMD; not Inception KID",
+  "inception_kid_definition": "torchmetrics KernelInceptionDistance, Inception-v3 pool features, grayscale repeated on 3 channels, all classes pooled",
+  "coverage_definition": "Real test features with a generated neighbor within their nearest-real neighbor radius",
+  "class_coverage_definition": "Fraction of classes receiving at least 0.5 x their uniform share of classifier predictions",
+  "mode_collapse_definition": "Intra-class mean pairwise pixel L2 distance of generated images divided by the same value on real test images; flagged below 0.6",
+  "classifier_accuracy_on_evaluated_real_images": 0.9139999747276306,
+  "classifier_validation_accuracy": 0.9036666666666666,
+  "samples_per_class": 100,
+  "sampling_seeds": [
+    2029,
+    2030,
+    2031
+  ],
+  "diffusion_configs": [
+    {
+      "method": "ddim",
+      "steps": 50,
+      "guidance_scale": 1.0
+    }
+  ],
+  "diffusion_configs_by_model": {
+    "ddpm": [
+      {
+        "method": "ddpm",
+        "steps": 1000,
+        "guidance_scale": 2.0
+      },
+      {
+        "method": "ddim",
+        "steps": 50,
+        "guidance_scale": 2.0
+      },
+      {
+        "method": "ddim",
+        "steps": 10,
+        "guidance_scale": 2.0
+      }
+    ],
+    "ldm": [
+      {
+        "method": "ddpm",
+        "steps": 1000,
+        "guidance_scale": 3.0
+      },
+      {
+        "method": "ddim",
+        "steps": 50,
+        "guidance_scale": 3.0
+      },
+      {
+        "method": "ddim",
+        "steps": 10,
+        "guidance_scale": 3.0
+      }
+    ]
+  },
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "models": {
+    "real": {
+      "label": "R\u00e9f\u00e9rence \u00b7 vraies images",
+      "kind": "real",
+      "source": "last samples_per_class images of each class permutation",
+      "sample_runs": [
+        {
+          "class_fidelity": 0.8919999957084656,
+          "fashion_kid_mean": -0.32109794616699217,
+          "fashion_kid_std_across_classes": 2.3164498805999756,
+          "generated_feature_diversity": 0.19591240882873534,
+          "relative_feature_coverage": 0.5059999942779541,
+          "class_coverage": 1.0,
+          "predicted_class_entropy": 0.9969612979928435,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.9200000166893005,
+              "fashion_kid": -1.0636138916015625,
+              "generated_feature_diversity": 0.19721949100494385,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.5099999904632568,
+              "generated_pixel_diversity": 8.84235954284668,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 1.0232017603877444,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": -5.94573974609375,
+              "generated_feature_diversity": 0.09534603357315063,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.47999998927116394,
+              "generated_pixel_diversity": 6.771363735198975,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 1.034465227687076,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.9300000071525574,
+              "fashion_kid": 0.588165283203125,
+              "generated_feature_diversity": 0.1863766312599182,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.6200000047683716,
+              "generated_pixel_diversity": 9.327803611755371,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 1.0070695255991144,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.8999999761581421,
+              "fashion_kid": -0.33695220947265625,
+              "generated_feature_diversity": 0.2677158713340759,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.44999998807907104,
+              "generated_pixel_diversity": 8.574484825134277,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 1.0100380334239383,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.8299999833106995,
+              "fashion_kid": 0.7273406982421875,
+              "generated_feature_diversity": 0.24992257356643677,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.4099999964237213,
+              "generated_pixel_diversity": 9.283347129821777,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 1.0147539332772078,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 1.35345458984375,
+              "generated_feature_diversity": 0.18828994035720825,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.5799999833106995,
+              "generated_pixel_diversity": 9.087621688842773,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 1.053513121122596,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.5699999928474426,
+              "fashion_kid": 3.6447410583496094,
+              "generated_feature_diversity": 0.36597007513046265,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.5699999928474426,
+              "generated_pixel_diversity": 9.650439262390137,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 1.0019918600691566,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.8899999856948853,
+              "fashion_kid": -0.93499755859375,
+              "generated_feature_diversity": 0.10726600885391235,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.5099999904632568,
+              "generated_pixel_diversity": 6.690386772155762,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.9820375920199303,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": -0.144378662109375,
+              "generated_feature_diversity": 0.22823113203048706,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.4699999988079071,
+              "generated_pixel_diversity": 11.013566970825195,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 1.018378599358421,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": -1.0989990234375,
+              "generated_feature_diversity": 0.07278633117675781,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.46000000834465027,
+              "generated_pixel_diversity": 8.660765647888184,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.9979150470114374,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 1.0143364699956623,
+          "min_pixel_diversity_ratio": 0.9820375920199303,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": -0.00020581245189532638,
+          "inception_kid_subset_std": 1.0726053289999982e-07,
+          "inception_kid_subset_size": 1000,
+          "seconds_per_image": 0.0
+        }
+      ],
+      "summary": {
+        "class_fidelity": {
+          "mean": 0.8919999957084656,
+          "std": 0.0
+        },
+        "fashion_kid_mean": {
+          "mean": -0.32109794616699217,
+          "std": 0.0
+        },
+        "inception_kid": {
+          "mean": -0.00020581245189532638,
+          "std": 0.0
+        },
+        "generated_feature_diversity": {
+          "mean": 0.19591240882873534,
+          "std": 0.0
+        },
+        "relative_feature_coverage": {
+          "mean": 0.5059999942779541,
+          "std": 0.0
+        },
+        "class_coverage": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "predicted_class_entropy": {
+          "mean": 0.9969612979928435,
+          "std": 0.0
+        },
+        "pixel_diversity_ratio": {
+          "mean": 1.0143364699956623,
+          "std": 0.0
+        },
+        "min_pixel_diversity_ratio": {
+          "mean": 0.9820375920199303,
+          "std": 0.0
+        },
+        "collapsed_class_count": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "seconds_per_image": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "human_test": {
+        "answers": 60,
+        "participants": 3,
+        "judged_real_rate": 0.8833333333333333
+      }
+    },
+    "vae": {
+      "label": "0 \u00b7 VAE",
+      "kind": "vae",
+      "checkpoint": "checkpoints\\vae.pt",
+      "training_seed": 42,
+      "training_epochs": 30,
+      "best_epoch": 30,
+      "training_seconds": 258.9458510999975,
+      "prerequisite_training_seconds": null,
+      "parameter_count": 551728,
+      "sampler": null,
+      "sample_runs": [
+        {
+          "class_fidelity": 0.729000011086464,
+          "fashion_kid_mean": 104.54345321655273,
+          "fashion_kid_std_across_classes": 96.8449935913086,
+          "generated_feature_diversity": 0.1752086579799652,
+          "relative_feature_coverage": 0.3170000001788139,
+          "class_coverage": 0.800000011920929,
+          "predicted_class_entropy": 0.9537210664770295,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.800000011920929,
+              "fashion_kid": 34.65532302856445,
+              "generated_feature_diversity": 0.193753182888031,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.4099999964237213,
+              "generated_pixel_diversity": 7.316741466522217,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.8466634626844589,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 67.56015014648438,
+              "generated_feature_diversity": 0.10692638158798218,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.49000000953674316,
+              "generated_pixel_diversity": 5.918578147888184,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.9041846710305236,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.8600000143051147,
+              "fashion_kid": 75.8488998413086,
+              "generated_feature_diversity": 0.17889630794525146,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.4399999976158142,
+              "generated_pixel_diversity": 7.414672374725342,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.8005197044968982,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9100000262260437,
+              "fashion_kid": 18.087726593017578,
+              "generated_feature_diversity": 0.229966402053833,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.3799999952316284,
+              "generated_pixel_diversity": 6.394755840301514,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.753275181528266,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.5899999737739563,
+              "fashion_kid": 53.424415588378906,
+              "generated_feature_diversity": 0.20306742191314697,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 7.535491466522217,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.8236974765562877,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.3499999940395355,
+              "fashion_kid": 256.4129638671875,
+              "generated_feature_diversity": 0.17491263151168823,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.07999999821186066,
+              "generated_pixel_diversity": 5.917796611785889,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.6860404836510289,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.3199999928474426,
+              "fashion_kid": 28.671241760253906,
+              "generated_feature_diversity": 0.27146732807159424,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 7.14576530456543,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.7419350015540984,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.6700000166893005,
+              "fashion_kid": 68.5606918334961,
+              "generated_feature_diversity": 0.08970445394515991,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.2199999988079071,
+              "generated_pixel_diversity": 5.637190818786621,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.827445928907679,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 0.8500000238418579,
+              "fashion_kid": 122.77885437011719,
+              "generated_feature_diversity": 0.24907249212265015,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.15000000596046448,
+              "generated_pixel_diversity": 8.24095630645752,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.7620068559963866,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 319.43426513671875,
+              "generated_feature_diversity": 0.05431997776031494,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.25,
+              "generated_pixel_diversity": 6.907405376434326,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.7958884977602744,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.7941657264165902,
+          "min_pixel_diversity_ratio": 0.6860404836510289,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.04552160203456879,
+          "inception_kid_subset_std": 1.630080532777356e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2029,
+          "generation_seconds": 0.015094399997906294,
+          "seconds_per_image": 1.5094399997906294e-05
+        },
+        {
+          "class_fidelity": 0.7259999990463257,
+          "fashion_kid_mean": 111.15001277923584,
+          "fashion_kid_std_across_classes": 105.91095733642578,
+          "generated_feature_diversity": 0.17733643651008607,
+          "relative_feature_coverage": 0.303999999165535,
+          "class_coverage": 0.800000011920929,
+          "predicted_class_entropy": 0.9520281241722962,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.8199999928474426,
+              "fashion_kid": 34.243927001953125,
+              "generated_feature_diversity": 0.17091089487075806,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 6.653982639312744,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7699717159366296,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 46.32257080078125,
+              "generated_feature_diversity": 0.09537208080291748,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.550000011920929,
+              "generated_pixel_diversity": 5.671916484832764,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.8665020234261854,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.800000011920929,
+              "fashion_kid": 119.90650939941406,
+              "generated_feature_diversity": 0.2091071605682373,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 7.221683025360107,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.7796837499034724,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.8199999928474426,
+              "fashion_kid": 19.189672470092773,
+              "generated_feature_diversity": 0.25358378887176514,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.38999998569488525,
+              "generated_pixel_diversity": 6.631044864654541,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.7811090288490531,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.5899999737739563,
+              "fashion_kid": 59.605796813964844,
+              "generated_feature_diversity": 0.21885907649993896,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 7.406740665435791,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.8096238477252229,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.3100000023841858,
+              "fashion_kid": 268.2445983886719,
+              "generated_feature_diversity": 0.17918628454208374,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.10999999940395355,
+              "generated_pixel_diversity": 5.346776962280273,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.6198431094896935,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.30000001192092896,
+              "fashion_kid": 30.316375732421875,
+              "generated_feature_diversity": 0.25947606563568115,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.3799999952316284,
+              "generated_pixel_diversity": 7.283301830291748,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.7562152302041082,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.800000011920929,
+              "fashion_kid": 63.851707458496094,
+              "generated_feature_diversity": 0.08039301633834839,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.15000000596046448,
+              "generated_pixel_diversity": 5.192705154418945,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.7622028201924018,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 0.8399999737739563,
+              "fashion_kid": 119.19161987304688,
+              "generated_feature_diversity": 0.26763689517974854,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.10999999940395355,
+              "generated_pixel_diversity": 8.19575023651123,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.7578268392664433,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 350.6273498535156,
+              "generated_feature_diversity": 0.038839101791381836,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.25,
+              "generated_pixel_diversity": 6.813445568084717,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.7850622139906345,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.7688040578983845,
+          "min_pixel_diversity_ratio": 0.6198431094896935,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.04509655013680458,
+          "inception_kid_subset_std": 1.825627862217516e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2030,
+          "generation_seconds": 0.03570190000027651,
+          "seconds_per_image": 3.570190000027651e-05
+        },
+        {
+          "class_fidelity": 0.7390000075101852,
+          "fashion_kid_mean": 105.78766098022462,
+          "fashion_kid_std_across_classes": 101.80274963378906,
+          "generated_feature_diversity": 0.17399815320968628,
+          "relative_feature_coverage": 0.3220000021159649,
+          "class_coverage": 0.800000011920929,
+          "predicted_class_entropy": 0.9503431547456952,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.8500000238418579,
+              "fashion_kid": 32.0361442565918,
+              "generated_feature_diversity": 0.17028242349624634,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.3700000047683716,
+              "generated_pixel_diversity": 6.876876354217529,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7957640669900813,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 24.9881591796875,
+              "generated_feature_diversity": 0.08186286687850952,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.5600000023841858,
+              "generated_pixel_diversity": 5.724450588226318,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.8745276893560564,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.8399999737739563,
+              "fashion_kid": 89.88585662841797,
+              "generated_feature_diversity": 0.19949889183044434,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.5,
+              "generated_pixel_diversity": 7.941802978515625,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.8574309763443074,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.7900000214576721,
+              "fashion_kid": 16.49313735961914,
+              "generated_feature_diversity": 0.23162895441055298,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.3799999952316284,
+              "generated_pixel_diversity": 6.224182605743408,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.7331823761992728,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.6700000166893005,
+              "fashion_kid": 79.53556823730469,
+              "generated_feature_diversity": 0.2049235701560974,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.3700000047683716,
+              "generated_pixel_diversity": 7.285786151885986,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.7964024237435634,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.36000001430511475,
+              "fashion_kid": 259.9281921386719,
+              "generated_feature_diversity": 0.19934815168380737,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.07999999821186066,
+              "generated_pixel_diversity": 5.933157920837402,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.6878212950885536,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.28999999165534973,
+              "fashion_kid": 33.71710968017578,
+              "generated_feature_diversity": 0.26882582902908325,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.3700000047683716,
+              "generated_pixel_diversity": 7.341442584991455,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.7622519049464096,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.7599999904632568,
+              "fashion_kid": 68.34529876708984,
+              "generated_feature_diversity": 0.07964390516281128,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.14000000059604645,
+              "generated_pixel_diversity": 5.40650749206543,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.7935854502227628,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 0.8600000143051147,
+              "fashion_kid": 118.61016845703125,
+              "generated_feature_diversity": 0.2485194206237793,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.11999999731779099,
+              "generated_pixel_diversity": 8.213741302490234,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.7594903980954038,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 334.33697509765625,
+              "generated_feature_diversity": 0.055447518825531006,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.33000001311302185,
+              "generated_pixel_diversity": 7.322441577911377,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.8437100053898463,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.7904166586376258,
+          "min_pixel_diversity_ratio": 0.6878212950885536,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.04385775327682495,
+          "inception_kid_subset_std": 1.31069811004636e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2031,
+          "generation_seconds": 0.022887899998750072,
+          "seconds_per_image": 2.2887899998750072e-05
+        }
+      ],
+      "summary": {
+        "class_fidelity": {
+          "mean": 0.731333339214325,
+          "std": 0.005557779540386329
+        },
+        "fashion_kid_mean": {
+          "mean": 107.16037565867107,
+          "std": 2.8664631522879245
+        },
+        "inception_kid": {
+          "mean": 0.04482530181606611,
+          "std": 0.000705823354099786
+        },
+        "generated_feature_diversity": {
+          "mean": 0.17551441589991254,
+          "std": 0.0013798912463523836
+        },
+        "relative_feature_coverage": {
+          "mean": 0.3143333338201046,
+          "std": 0.0075865388970806
+        },
+        "class_coverage": {
+          "mean": 0.800000011920929,
+          "std": 0.0
+        },
+        "predicted_class_entropy": {
+          "mean": 0.9520307817983403,
+          "std": 0.0013790279700822085
+        },
+        "pixel_diversity_ratio": {
+          "mean": 0.7844621476508667,
+          "std": 0.011177230078017606
+        },
+        "min_pixel_diversity_ratio": {
+          "mean": 0.6645682960764253,
+          "std": 0.031633837987799174
+        },
+        "collapsed_class_count": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "seconds_per_image": {
+          "mean": 2.4561399998977626e-05,
+          "std": 8.495791733754359e-06
+        }
+      },
+      "human_test": {
+        "answers": 60,
+        "participants": 3,
+        "judged_real_rate": 0.5666666666666667
+      }
+    },
+    "gan": {
+      "label": "1 \u00b7 GAN",
+      "kind": "gan",
+      "checkpoint": "checkpoints\\gan.pt",
+      "training_seed": 42,
+      "training_epochs": 30,
+      "best_epoch": 30,
+      "training_seconds": 355.89911290002055,
+      "prerequisite_training_seconds": null,
+      "parameter_count": 653025,
+      "sampler": null,
+      "sample_runs": [
+        {
+          "class_fidelity": 0.9160000026226044,
+          "fashion_kid_mean": 5.501171875,
+          "fashion_kid_std_across_classes": 10.15345573425293,
+          "generated_feature_diversity": 0.16903452277183534,
+          "relative_feature_coverage": 0.389999994635582,
+          "class_coverage": 1.0,
+          "predicted_class_entropy": 0.998005537940442,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.8999999761581421,
+              "fashion_kid": 0.5446701049804688,
+              "generated_feature_diversity": 0.1894943118095398,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 8.845087051391602,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 1.0235173765455259,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 1.0,
+              "fashion_kid": -0.07305908203125,
+              "generated_feature_diversity": 0.07556402683258057,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.38999998569488525,
+              "generated_pixel_diversity": 6.790564060211182,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 1.0373984726525134,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.9200000166893005,
+              "fashion_kid": 13.289154052734375,
+              "generated_feature_diversity": 0.13457149267196655,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.38999998569488525,
+              "generated_pixel_diversity": 9.65559196472168,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 1.042458956472496,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 0.10602569580078125,
+              "generated_feature_diversity": 0.24154680967330933,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.4300000071525574,
+              "generated_pixel_diversity": 8.177741050720215,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.9633032954362138,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.8600000143051147,
+              "fashion_kid": 32.642173767089844,
+              "generated_feature_diversity": 0.21903657913208008,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.44999998807907104,
+              "generated_pixel_diversity": 8.38200569152832,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.9162291493880179,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 4.063079833984375,
+              "generated_feature_diversity": 0.16154581308364868,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.3199999928474426,
+              "generated_pixel_diversity": 8.119735717773438,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.9413076833099798,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.699999988079071,
+              "fashion_kid": 1.7031326293945312,
+              "generated_feature_diversity": 0.30430370569229126,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.4300000071525574,
+              "generated_pixel_diversity": 10.06983470916748,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 1.0455371135436484,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.8100000023841858,
+              "fashion_kid": 2.53619384765625,
+              "generated_feature_diversity": 0.11002892255783081,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.5199999809265137,
+              "generated_pixel_diversity": 6.686104774475098,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.9814090659220289,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 5.812774658203125,
+              "generated_feature_diversity": 0.19114071130752563,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.30000001192092896,
+              "generated_pixel_diversity": 10.998912811279297,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 1.0170235903488367,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": -5.6124267578125,
+              "generated_feature_diversity": 0.06311285495758057,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.3199999928474426,
+              "generated_pixel_diversity": 8.647850036621094,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.9964268780262944,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.9964611581645555,
+          "min_pixel_diversity_ratio": 0.9162291493880179,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.02789526805281639,
+          "inception_kid_subset_std": 1.6897382693059626e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2029,
+          "generation_seconds": 0.01279660000000149,
+          "seconds_per_image": 1.279660000000149e-05
+        },
+        {
+          "class_fidelity": 0.9120000064373016,
+          "fashion_kid_mean": 5.133849716186523,
+          "fashion_kid_std_across_classes": 5.800523281097412,
+          "generated_feature_diversity": 0.16769577264785768,
+          "relative_feature_coverage": 0.38299999982118604,
+          "class_coverage": 1.0,
+          "predicted_class_entropy": 0.99862866496123,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.949999988079071,
+              "fashion_kid": 1.415130615234375,
+              "generated_feature_diversity": 0.13841360807418823,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.2800000011920929,
+              "generated_pixel_diversity": 8.5646390914917,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.991065083141683,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 4.11614990234375,
+              "generated_feature_diversity": 0.09416133165359497,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 6.954446792602539,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 1.0624349342438393,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.8399999737739563,
+              "fashion_kid": 15.979904174804688,
+              "generated_feature_diversity": 0.13919901847839355,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.47999998927116394,
+              "generated_pixel_diversity": 9.320489883422852,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 1.0062799042446395,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": -0.765533447265625,
+              "generated_feature_diversity": 0.22752165794372559,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.3799999952316284,
+              "generated_pixel_diversity": 8.364846229553223,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.985343493853495,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.9200000166893005,
+              "fashion_kid": 14.539070129394531,
+              "generated_feature_diversity": 0.21586310863494873,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.38999998569488525,
+              "generated_pixel_diversity": 8.918805122375488,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.9749061897071585,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.9300000071525574,
+              "fashion_kid": 3.986968994140625,
+              "generated_feature_diversity": 0.1848238706588745,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.36000001430511475,
+              "generated_pixel_diversity": 8.601564407348633,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.997165295343279,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.699999988079071,
+              "fashion_kid": 4.378391265869141,
+              "generated_feature_diversity": 0.27769041061401367,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.44999998807907104,
+              "generated_pixel_diversity": 9.697978019714355,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 1.0069277439788464,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.8500000238418579,
+              "fashion_kid": 0.3277740478515625,
+              "generated_feature_diversity": 0.11118292808532715,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.5400000214576721,
+              "generated_pixel_diversity": 6.941344738006592,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 1.0188740507891083,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 8.754196166992188,
+              "generated_feature_diversity": 0.21003752946853638,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.3199999928474426,
+              "generated_pixel_diversity": 11.003137588500977,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 1.0174142378766553,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": -1.3935546875,
+              "generated_feature_diversity": 0.07806426286697388,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.23000000417232513,
+              "generated_pixel_diversity": 9.17640495300293,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 1.0573282954844516,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 1.0117739228663156,
+          "min_pixel_diversity_ratio": 0.9749061897071585,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.02717488259077072,
+          "inception_kid_subset_std": 1.9678643070619728e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2030,
+          "generation_seconds": 0.009991299993998837,
+          "seconds_per_image": 9.991299993998836e-06
+        },
+        {
+          "class_fidelity": 0.9210000038146973,
+          "fashion_kid_mean": 6.103211212158203,
+          "fashion_kid_std_across_classes": 7.080845832824707,
+          "generated_feature_diversity": 0.17448447346687318,
+          "relative_feature_coverage": 0.38100000023841857,
+          "class_coverage": 1.0,
+          "predicted_class_entropy": 0.9988673335858423,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.949999988079071,
+              "fashion_kid": 0.0107269287109375,
+              "generated_feature_diversity": 0.15814495086669922,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.3799999952316284,
+              "generated_pixel_diversity": 8.507547378540039,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.9844586631117546,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 12.99298095703125,
+              "generated_feature_diversity": 0.09500688314437866,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 6.950384140014648,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 1.0618142804141684,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.8700000047683716,
+              "fashion_kid": 19.916976928710938,
+              "generated_feature_diversity": 0.1431504487991333,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.38999998569488525,
+              "generated_pixel_diversity": 9.43091106414795,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 1.0182014466266829,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 0.27204132080078125,
+              "generated_feature_diversity": 0.23148292303085327,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 8.20743465423584,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.9668010762955697,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.8700000047683716,
+              "fashion_kid": 16.087890625,
+              "generated_feature_diversity": 0.24623441696166992,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.30000001192092896,
+              "generated_pixel_diversity": 9.21237564086914,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 1.0069961066487199,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.9300000071525574,
+              "fashion_kid": 4.546844482421875,
+              "generated_feature_diversity": 0.18073970079421997,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.4699999988079071,
+              "generated_pixel_diversity": 8.624634742736816,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.999839801597208,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.7599999904632568,
+              "fashion_kid": 0.1349639892578125,
+              "generated_feature_diversity": 0.284811794757843,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.44999998807907104,
+              "generated_pixel_diversity": 9.618799209594727,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.9987067168242566,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.8799999952316284,
+              "fashion_kid": 1.29742431640625,
+              "generated_feature_diversity": 0.10316622257232666,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.5400000214576721,
+              "generated_pixel_diversity": 6.553647518157959,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.9619665419739947,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 5.1711883544921875,
+              "generated_feature_diversity": 0.22499513626098633,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.2800000011920929,
+              "generated_pixel_diversity": 11.161388397216797,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 1.0320470300823288,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 0.60107421875,
+              "generated_feature_diversity": 0.07711225748062134,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.25,
+              "generated_pixel_diversity": 8.72055435180664,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 1.0048040507909228,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 1.0035635714365605,
+          "min_pixel_diversity_ratio": 0.9619665419739947,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.028353743255138397,
+          "inception_kid_subset_std": 1.0973644748446532e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2031,
+          "generation_seconds": 0.10667170000670012,
+          "seconds_per_image": 0.00010667170000670012
+        }
+      ],
+      "summary": {
+        "class_fidelity": {
+          "mean": 0.9163333376248678,
+          "std": 0.003681786012800725
+        },
+        "fashion_kid_mean": {
+          "mean": 5.579410934448242,
+          "std": 0.3995884885609381
+        },
+        "inception_kid": {
+          "mean": 0.027807964632908504,
+          "std": 0.00048521097256352263
+        },
+        "generated_feature_diversity": {
+          "mean": 0.17040492296218876,
+          "std": 0.0029359963912121215
+        },
+        "relative_feature_coverage": {
+          "mean": 0.38466666489839557,
+          "std": 0.003858609779608501
+        },
+        "class_coverage": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "predicted_class_entropy": {
+          "mean": 0.9985005121625048,
+          "std": 0.0003633091323502005
+        },
+        "pixel_diversity_ratio": {
+          "mean": 1.0039328841558104,
+          "std": 0.0062568620791531825
+        },
+        "min_pixel_diversity_ratio": {
+          "mean": 0.9510339603563903,
+          "std": 0.025171276894808716
+        },
+        "collapsed_class_count": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "seconds_per_image": {
+          "mean": 4.315320000023348e-05,
+          "std": 4.492896103357348e-05
+        }
+      },
+      "human_test": {
+        "answers": 60,
+        "participants": 3,
+        "judged_real_rate": 0.21666666666666667
+      }
+    },
+    "ddpm_ddpm1000_g2": {
+      "label": "2 \u00b7 Diffusion DDPM 1000 pas, guidance 2",
+      "kind": "ddpm",
+      "checkpoint": "checkpoints\\diffusion.pt",
+      "training_seed": 42,
+      "training_epochs": 30,
+      "best_epoch": 30,
+      "training_seconds": 1063.0932338999992,
+      "prerequisite_training_seconds": null,
+      "parameter_count": 351329,
+      "sampler": {
+        "method": "ddpm",
+        "steps": 1000,
+        "guidance_scale": 2.0
+      },
+      "sample_runs": [
+        {
+          "class_fidelity": 0.9270000040531159,
+          "fashion_kid_mean": 27.680075073242186,
+          "fashion_kid_std_across_classes": 47.306331634521484,
+          "generated_feature_diversity": 0.11938008666038513,
+          "relative_feature_coverage": 0.30499999821186063,
+          "class_coverage": 1.0,
+          "predicted_class_entropy": 0.991637796909464,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 8.819244384765625,
+              "generated_feature_diversity": 0.07639777660369873,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 6.315588474273682,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7308141241541266,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 4.94012451171875,
+              "generated_feature_diversity": 0.07792919874191284,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.41999998688697815,
+              "generated_pixel_diversity": 6.200397968292236,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.947238451049098,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.8299999833106995,
+              "fashion_kid": 25.641143798828125,
+              "generated_feature_diversity": 0.07419174909591675,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.3799999952316284,
+              "generated_pixel_diversity": 6.855672359466553,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.7401676748436253,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 1.4233322143554688,
+              "generated_feature_diversity": 0.18743062019348145,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.28999999165534973,
+              "generated_pixel_diversity": 7.3979926109313965,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.8714522283748934,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 21.477203369140625,
+              "generated_feature_diversity": 0.12521779537200928,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.18000000715255737,
+              "generated_pixel_diversity": 7.198035717010498,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.7868105063358173,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 5.059600830078125,
+              "generated_feature_diversity": 0.16484308242797852,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.33000001311302185,
+              "generated_pixel_diversity": 8.869366645812988,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 1.0282111709032824,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.5099999904632568,
+              "fashion_kid": 15.514595031738281,
+              "generated_feature_diversity": 0.1997852325439453,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.23000000417232513,
+              "generated_pixel_diversity": 7.9267354011535645,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.823022054532962,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 4.011566162109375,
+              "generated_feature_diversity": 0.07058829069137573,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.38999998569488525,
+              "generated_pixel_diversity": 6.153951644897461,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.9032978302411202,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 22.4940185546875,
+              "generated_feature_diversity": 0.1548178791999817,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.23999999463558197,
+              "generated_pixel_diversity": 10.29867935180664,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.9522759230789445,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 167.419921875,
+              "generated_feature_diversity": 0.06259924173355103,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.1899999976158142,
+              "generated_pixel_diversity": 8.58011245727539,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.9886219849688669,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.8771911948482737,
+          "min_pixel_diversity_ratio": 0.7308141241541266,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.010538660921156406,
+          "inception_kid_subset_std": 1.2786163949840557e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2029,
+          "generation_seconds": 2270.2780595000004,
+          "seconds_per_image": 2.2702780595000003
+        },
+        {
+          "class_fidelity": 0.9440000057220459,
+          "fashion_kid_mean": 47.58923492431641,
+          "fashion_kid_std_across_classes": 104.47453308105469,
+          "generated_feature_diversity": 0.12142696380615234,
+          "relative_feature_coverage": 0.33200000673532487,
+          "class_coverage": 1.0,
+          "predicted_class_entropy": 0.9965869868961088,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 7.4806365966796875,
+              "generated_feature_diversity": 0.08380818367004395,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.4300000071525574,
+              "generated_pixel_diversity": 6.317596912384033,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7310465324157658,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 2.18695068359375,
+              "generated_feature_diversity": 0.08178377151489258,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.36000001430511475,
+              "generated_pixel_diversity": 6.2437744140625,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.9538650962279327,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.8799999952316284,
+              "fashion_kid": 21.0849609375,
+              "generated_feature_diversity": 0.08801096677780151,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.36000001430511475,
+              "generated_pixel_diversity": 7.384718418121338,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.797285747380885,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 2.1543121337890625,
+              "generated_feature_diversity": 0.1808457374572754,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.36000001430511475,
+              "generated_pixel_diversity": 7.359197616577148,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.8668823421830844,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 25.584732055664062,
+              "generated_feature_diversity": 0.13021397590637207,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.20999999344348907,
+              "generated_pixel_diversity": 7.07826566696167,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.7737185549441224,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 6.4637451171875,
+              "generated_feature_diversity": 0.1659885048866272,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.33000001311302185,
+              "generated_pixel_diversity": 8.874531745910645,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 1.028809952510958,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.6700000166893005,
+              "fashion_kid": 15.481002807617188,
+              "generated_feature_diversity": 0.21821308135986328,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.30000001192092896,
+              "generated_pixel_diversity": 8.066102027893066,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.837492300058728,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 5.9409637451171875,
+              "generated_feature_diversity": 0.07722574472427368,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 6.275569915771484,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.9211493712569276,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 29.750885009765625,
+              "generated_feature_diversity": 0.13557708263397217,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 9.72905445098877,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.89960508444953,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 359.76416015625,
+              "generated_feature_diversity": 0.05260258913040161,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.2199999988079071,
+              "generated_pixel_diversity": 8.281105995178223,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.9541697136788366,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.8764024695106771,
+          "min_pixel_diversity_ratio": 0.7310465324157658,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.00999427493661642,
+          "inception_kid_subset_std": 4.062880165633942e-08,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2030,
+          "generation_seconds": 521.8557333999997,
+          "seconds_per_image": 0.5218557333999997
+        },
+        {
+          "class_fidelity": 0.9340000092983246,
+          "fashion_kid_mean": 50.298162841796874,
+          "fashion_kid_std_across_classes": 110.93463134765625,
+          "generated_feature_diversity": 0.11573171019554138,
+          "relative_feature_coverage": 0.3219999998807907,
+          "class_coverage": 1.0,
+          "predicted_class_entropy": 0.9956474298029498,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 12.06427001953125,
+              "generated_feature_diversity": 0.06537848711013794,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.4099999964237213,
+              "generated_pixel_diversity": 6.151363372802734,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7118106656190271,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 0.2674560546875,
+              "generated_feature_diversity": 0.08086127042770386,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.46000000834465027,
+              "generated_pixel_diversity": 6.206559181213379,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.9481797031774052,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.8100000023841858,
+              "fashion_kid": 17.36419677734375,
+              "generated_feature_diversity": 0.09309196472167969,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.3400000035762787,
+              "generated_pixel_diversity": 7.2401838302612305,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.7816811758346418,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 1.5687179565429688,
+              "generated_feature_diversity": 0.16393887996673584,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.28999999165534973,
+              "generated_pixel_diversity": 7.224050045013428,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.8509625300674797,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 22.280242919921875,
+              "generated_feature_diversity": 0.12714046239852905,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.18000000715255737,
+              "generated_pixel_diversity": 7.121706008911133,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.7784669778178636,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 15.9083251953125,
+              "generated_feature_diversity": 0.16683673858642578,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.3199999928474426,
+              "generated_pixel_diversity": 8.902419090270996,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 1.0320428867376286,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.6200000047683716,
+              "fashion_kid": 13.491523742675781,
+              "generated_feature_diversity": 0.20617032051086426,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.3700000047683716,
+              "generated_pixel_diversity": 8.005757331848145,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.8312267931122199,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 3.2183837890625,
+              "generated_feature_diversity": 0.0719558596611023,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.38999998569488525,
+              "generated_pixel_diversity": 6.2164130210876465,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.9124661222333478,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 35.054595947265625,
+              "generated_feature_diversity": 0.13322657346725464,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.27000001072883606,
+              "generated_pixel_diversity": 9.98100757598877,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.9229021390024432,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 381.763916015625,
+              "generated_feature_diversity": 0.04871654510498047,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.1899999976158142,
+              "generated_pixel_diversity": 8.178047180175781,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.9422950196391495,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.8712034013241207,
+          "min_pixel_diversity_ratio": 0.7118106656190271,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.011421105824410915,
+          "inception_kid_subset_std": 1.5119567819965596e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2031,
+          "generation_seconds": 430.96414760000334,
+          "seconds_per_image": 0.43096414760000334
+        }
+      ],
+      "summary": {
+        "class_fidelity": {
+          "mean": 0.9350000063578289,
+          "std": 0.006976150312561055
+        },
+        "fashion_kid_mean": {
+          "mean": 41.85582427978516,
+          "std": 10.084591275493155
+        },
+        "inception_kid": {
+          "mean": 0.01065134722739458,
+          "std": 0.0005879258730493776
+        },
+        "generated_feature_diversity": {
+          "mean": 0.11884625355402628,
+          "std": 0.002355520007893212
+        },
+        "relative_feature_coverage": {
+          "mean": 0.3196666682759921,
+          "std": 0.011145505591948995
+        },
+        "class_coverage": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "predicted_class_entropy": {
+          "mean": 0.9946240712028409,
+          "std": 0.0021461698440538423
+        },
+        "pixel_diversity_ratio": {
+          "mean": 0.8749323552276905,
+          "std": 0.00265635650541027
+        },
+        "min_pixel_diversity_ratio": {
+          "mean": 0.7245571073963065,
+          "std": 0.00901359480215673
+        },
+        "collapsed_class_count": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "seconds_per_image": {
+          "mean": 1.0743659801666678,
+          "std": 0.8464512571963179
+        }
+      }
+    },
+    "ddpm_ddim50_g2": {
+      "label": "2 \u00b7 Diffusion DDIM 50 pas, guidance 2",
+      "kind": "ddpm",
+      "checkpoint": "checkpoints\\diffusion.pt",
+      "training_seed": 42,
+      "training_epochs": 30,
+      "best_epoch": 30,
+      "training_seconds": 1063.0932338999992,
+      "prerequisite_training_seconds": null,
+      "parameter_count": 351329,
+      "sampler": {
+        "method": "ddim",
+        "steps": 50,
+        "guidance_scale": 2.0
+      },
+      "sample_runs": [
+        {
+          "class_fidelity": 0.9300000011920929,
+          "fashion_kid_mean": 32.08309669494629,
+          "fashion_kid_std_across_classes": 44.5434455871582,
+          "generated_feature_diversity": 0.1315550684928894,
+          "relative_feature_coverage": 0.3160000041127205,
+          "class_coverage": 1.0,
+          "predicted_class_entropy": 0.9957959117151814,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 10.441360473632812,
+              "generated_feature_diversity": 0.06365424394607544,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.33000001311302185,
+              "generated_pixel_diversity": 6.691032409667969,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7742589641610128,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 40.222412109375,
+              "generated_feature_diversity": 0.1088564395904541,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.33000001311302185,
+              "generated_pixel_diversity": 6.897736549377441,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 1.053771276971215,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.8600000143051147,
+              "fashion_kid": 32.89295959472656,
+              "generated_feature_diversity": 0.10597223043441772,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 7.646684169769287,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.8255686890267446,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 4.2051544189453125,
+              "generated_feature_diversity": 0.2092185616493225,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.33000001311302185,
+              "generated_pixel_diversity": 7.593588829040527,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.8944926352929863,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 23.998199462890625,
+              "generated_feature_diversity": 0.1534193754196167,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.20000000298023224,
+              "generated_pixel_diversity": 7.553260803222656,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.8256398260188618,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 0.4075927734375,
+              "generated_feature_diversity": 0.15286576747894287,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.4099999964237213,
+              "generated_pixel_diversity": 8.624319076538086,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.9998032069310077,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.6200000047683716,
+              "fashion_kid": 26.890277862548828,
+              "generated_feature_diversity": 0.20572739839553833,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.3199999928474426,
+              "generated_pixel_diversity": 8.509696960449219,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.8835501529195217,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.8899999856948853,
+              "fashion_kid": 9.2794189453125,
+              "generated_feature_diversity": 0.09702199697494507,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.27000001072883606,
+              "generated_pixel_diversity": 6.493438243865967,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.9531288211132135,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 11.93109130859375,
+              "generated_feature_diversity": 0.15829187631607056,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.3100000023841858,
+              "generated_pixel_diversity": 10.18309497833252,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.9415883181750923,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 160.5625,
+              "generated_feature_diversity": 0.06052279472351074,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.25999999046325684,
+              "generated_pixel_diversity": 8.649227142333984,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.9965855515856642,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.914838744219532,
+          "min_pixel_diversity_ratio": 0.7742589641610128,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.012795171700417995,
+          "inception_kid_subset_std": 1.378555367637091e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2029,
+          "generation_seconds": 21.403774200000043,
+          "seconds_per_image": 0.021403774200000045
+        },
+        {
+          "class_fidelity": 0.9230000078678131,
+          "fashion_kid_mean": 28.153693389892577,
+          "fashion_kid_std_across_classes": 30.324214935302734,
+          "generated_feature_diversity": 0.13224143981933595,
+          "relative_feature_coverage": 0.30799999833106995,
+          "class_coverage": 1.0,
+          "predicted_class_entropy": 0.9967385751244959,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 11.634017944335938,
+              "generated_feature_diversity": 0.07315361499786377,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.3400000035762787,
+              "generated_pixel_diversity": 6.79317569732666,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7860785685593337,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 27.52069091796875,
+              "generated_feature_diversity": 0.10476166009902954,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 6.921234130859375,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 1.0573610163395861,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.8700000047683716,
+              "fashion_kid": 26.132247924804688,
+              "generated_feature_diversity": 0.09028506278991699,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.47999998927116394,
+              "generated_pixel_diversity": 7.6255950927734375,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.8232918221833252,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 4.659233093261719,
+              "generated_feature_diversity": 0.20490872859954834,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.28999999165534973,
+              "generated_pixel_diversity": 7.656745433807373,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.9019322161164837,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.9300000071525574,
+              "fashion_kid": 31.11786651611328,
+              "generated_feature_diversity": 0.16588759422302246,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.23000000417232513,
+              "generated_pixel_diversity": 7.653460502624512,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.8365925608093767,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 8.623565673828125,
+              "generated_feature_diversity": 0.15582585334777832,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 8.713370323181152,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 1.0101267723261185,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.6100000143051147,
+              "fashion_kid": 25.17176055908203,
+              "generated_feature_diversity": 0.21222394704818726,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.27000001072883606,
+              "generated_pixel_diversity": 8.451549530029297,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.8775127850463551,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.8899999856948853,
+              "fashion_kid": 10.8436279296875,
+              "generated_feature_diversity": 0.10641860961914062,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.3199999928474426,
+              "generated_pixel_diversity": 6.569253444671631,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.9642572326345868,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 20.45526123046875,
+              "generated_feature_diversity": 0.14171439409255981,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.20999999344348907,
+              "generated_pixel_diversity": 9.996508598327637,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.9243354538821634,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 115.378662109375,
+              "generated_feature_diversity": 0.06723493337631226,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.1899999976158142,
+              "generated_pixel_diversity": 8.358619689941406,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.9631010351691593,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.9144589463066488,
+          "min_pixel_diversity_ratio": 0.7860785685593337,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.013305420987308025,
+          "inception_kid_subset_std": 3.324504049828647e-08,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2030,
+          "generation_seconds": 21.3378023999976,
+          "seconds_per_image": 0.0213378023999976
+        },
+        {
+          "class_fidelity": 0.9300000131130218,
+          "fashion_kid_mean": 32.45812301635742,
+          "fashion_kid_std_across_classes": 46.7413215637207,
+          "generated_feature_diversity": 0.12906513810157777,
+          "relative_feature_coverage": 0.32799999713897704,
+          "class_coverage": 1.0,
+          "predicted_class_entropy": 0.9941841478059779,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 12.935699462890625,
+              "generated_feature_diversity": 0.07563537359237671,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.41999998688697815,
+              "generated_pixel_diversity": 6.512720584869385,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7536254474907412,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 31.830078125,
+              "generated_feature_diversity": 0.09160631895065308,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 6.853020668029785,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 1.0469400054299924,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.9100000262260437,
+              "fashion_kid": 27.135269165039062,
+              "generated_feature_diversity": 0.08451884984970093,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.38999998569488525,
+              "generated_pixel_diversity": 7.567895412445068,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.8170623182063889,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 3.905017852783203,
+              "generated_feature_diversity": 0.1832660436630249,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.3799999952316284,
+              "generated_pixel_diversity": 7.248926639556885,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.8538928876508654,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 25.747024536132812,
+              "generated_feature_diversity": 0.15604114532470703,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.18000000715255737,
+              "generated_pixel_diversity": 7.730936050415039,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.8450613399850136,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 2.8524169921875,
+              "generated_feature_diversity": 0.16323816776275635,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.3700000047683716,
+              "generated_pixel_diversity": 8.536346435546875,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.9896046825252398,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.550000011920929,
+              "fashion_kid": 25.767841339111328,
+              "generated_feature_diversity": 0.22004342079162598,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.3400000035762787,
+              "generated_pixel_diversity": 8.641911506652832,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.8972778077419351,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.9200000166893005,
+              "fashion_kid": 14.360214233398438,
+              "generated_feature_diversity": 0.10111379623413086,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.28999999165534973,
+              "generated_pixel_diversity": 6.642290115356445,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.9749778021100279,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 10.33404541015625,
+              "generated_feature_diversity": 0.15718525648117065,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.2199999988079071,
+              "generated_pixel_diversity": 10.028983116149902,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.9273382370914801,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 169.713623046875,
+              "generated_feature_diversity": 0.058003008365631104,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.28999999165534973,
+              "generated_pixel_diversity": 8.311448097229004,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.9576658064523218,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.9063446334684006,
+          "min_pixel_diversity_ratio": 0.7536254474907412,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.012251519598066807,
+          "inception_kid_subset_std": 1.5457412416708394e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2031,
+          "generation_seconds": 21.413988500004052,
+          "seconds_per_image": 0.021413988500004054
+        }
+      ],
+      "summary": {
+        "class_fidelity": {
+          "mean": 0.9276666740576426,
+          "std": 0.0032998313083660224
+        },
+        "fashion_kid_mean": {
+          "mean": 30.898304367065432,
+          "std": 1.946762825384931
+        },
+        "inception_kid": {
+          "mean": 0.012784037428597609,
+          "std": 0.00043032546873877556
+        },
+        "generated_feature_diversity": {
+          "mean": 0.13095388213793438,
+          "std": 0.001364622518158158
+        },
+        "relative_feature_coverage": {
+          "mean": 0.31733333319425583,
+          "std": 0.008219217842301953
+        },
+        "class_coverage": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "predicted_class_entropy": {
+          "mean": 0.9955728782152184,
+          "std": 0.0010546982784907972
+        },
+        "pixel_diversity_ratio": {
+          "mean": 0.9118807746648604,
+          "std": 0.003917712438316787
+        },
+        "min_pixel_diversity_ratio": {
+          "mean": 0.771320993403696,
+          "std": 0.013410817049464624
+        },
+        "collapsed_class_count": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "seconds_per_image": {
+          "mean": 0.021385188366667234,
+          "std": 3.3765419776793545e-05
+        }
+      },
+      "human_test": {
+        "answers": 60,
+        "participants": 3,
+        "judged_real_rate": 0.65
+      }
+    },
+    "ddpm_ddim10_g2": {
+      "label": "2 \u00b7 Diffusion DDIM 10 pas, guidance 2",
+      "kind": "ddpm",
+      "checkpoint": "checkpoints\\diffusion.pt",
+      "training_seed": 42,
+      "training_epochs": 30,
+      "best_epoch": 30,
+      "training_seconds": 1063.0932338999992,
+      "prerequisite_training_seconds": null,
+      "parameter_count": 351329,
+      "sampler": {
+        "method": "ddim",
+        "steps": 10,
+        "guidance_scale": 2.0
+      },
+      "sample_runs": [
+        {
+          "class_fidelity": 0.9240000069141387,
+          "fashion_kid_mean": 35.6513427734375,
+          "fashion_kid_std_across_classes": 23.06017303466797,
+          "generated_feature_diversity": 0.11400483846664429,
+          "relative_feature_coverage": 0.3110000014305115,
+          "class_coverage": 1.0,
+          "predicted_class_entropy": 0.9924144794922043,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 9.517623901367188,
+              "generated_feature_diversity": 0.0457494854927063,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.3199999928474426,
+              "generated_pixel_diversity": 5.975731372833252,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.6914872473415409,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 62.633056640625,
+              "generated_feature_diversity": 0.10206842422485352,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 6.321850776672363,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.9657928681484316,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.9100000262260437,
+              "fashion_kid": 48.75144958496094,
+              "generated_feature_diversity": 0.08620321750640869,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 6.820300579071045,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.7363487863265463,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 5.689910888671875,
+              "generated_feature_diversity": 0.1764029860496521,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.3100000023841858,
+              "generated_pixel_diversity": 6.775269031524658,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.7980980254883255,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.949999988079071,
+              "fashion_kid": 34.13420104980469,
+              "generated_feature_diversity": 0.13346195220947266,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.1899999976158142,
+              "generated_pixel_diversity": 6.880066871643066,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.7520536312578939,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 28.511322021484375,
+              "generated_feature_diversity": 0.142950177192688,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.3799999952316284,
+              "generated_pixel_diversity": 7.491991996765137,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.8685343803019425,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.5400000214576721,
+              "fashion_kid": 34.78996276855469,
+              "generated_feature_diversity": 0.18453997373580933,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.27000001072883606,
+              "generated_pixel_diversity": 7.7217535972595215,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.801739075242623,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.8899999856948853,
+              "fashion_kid": 25.483596801757812,
+              "generated_feature_diversity": 0.08523035049438477,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.1899999976158142,
+              "generated_pixel_diversity": 5.720217227935791,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.8396328259723221,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 21.541854858398438,
+              "generated_feature_diversity": 0.13304460048675537,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.3100000023841858,
+              "generated_pixel_diversity": 9.075204849243164,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.8391463390330248,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 85.46044921875,
+              "generated_feature_diversity": 0.05039721727371216,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.3400000035762787,
+              "generated_pixel_diversity": 7.822906970977783,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.9013748778219087,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.819420805693456,
+          "min_pixel_diversity_ratio": 0.6914872473415409,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.018937911838293076,
+          "inception_kid_subset_std": 1.28491080886306e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2029,
+          "generation_seconds": 4.29638800000248,
+          "seconds_per_image": 0.00429638800000248
+        },
+        {
+          "class_fidelity": 0.9290000081062317,
+          "fashion_kid_mean": 30.194691467285157,
+          "fashion_kid_std_across_classes": 14.669622421264648,
+          "generated_feature_diversity": 0.11557621955871582,
+          "relative_feature_coverage": 0.29799999594688414,
+          "class_coverage": 1.0,
+          "predicted_class_entropy": 0.9921401917756759,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 9.975936889648438,
+              "generated_feature_diversity": 0.054640769958496094,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.3100000023841858,
+              "generated_pixel_diversity": 6.0547027587890625,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7006254938399672,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 45.84210205078125,
+              "generated_feature_diversity": 0.09420639276504517,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.3400000035762787,
+              "generated_pixel_diversity": 6.304728031158447,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.9631770162271109,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.949999988079071,
+              "fashion_kid": 41.44175720214844,
+              "generated_feature_diversity": 0.07224351167678833,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.4099999964237213,
+              "generated_pixel_diversity": 6.796066761016846,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.7337323998043708,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 6.527137756347656,
+              "generated_feature_diversity": 0.17843759059906006,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.3199999928474426,
+              "generated_pixel_diversity": 6.8814520835876465,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.8106059397567461,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 39.920074462890625,
+              "generated_feature_diversity": 0.1411566138267517,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.25999999046325684,
+              "generated_pixel_diversity": 6.979883193969727,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.762964459461319,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 23.5933837890625,
+              "generated_feature_diversity": 0.15119773149490356,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 7.554253578186035,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.875752263617804,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.5600000023841858,
+              "fashion_kid": 33.136268615722656,
+              "generated_feature_diversity": 0.19951283931732178,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.23999999463558197,
+              "generated_pixel_diversity": 7.731249809265137,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.8027250538983511,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.8799999952316284,
+              "fashion_kid": 28.625686645507812,
+              "generated_feature_diversity": 0.09417665004730225,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.23999999463558197,
+              "generated_pixel_diversity": 5.773422718048096,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.8474425077099434,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 19.349166870117188,
+              "generated_feature_diversity": 0.11579149961471558,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.25999999046325684,
+              "generated_pixel_diversity": 8.918920516967773,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.8246953787014735,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 53.535400390625,
+              "generated_feature_diversity": 0.05439859628677368,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.25,
+              "generated_pixel_diversity": 7.5166215896606445,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.8660839112812615,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.8187804424298347,
+          "min_pixel_diversity_ratio": 0.7006254938399672,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.02042795903980732,
+          "inception_kid_subset_std": 9.707549253334946e-08,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2030,
+          "generation_seconds": 3.9769253999984358,
+          "seconds_per_image": 0.0039769253999984355
+        },
+        {
+          "class_fidelity": 0.9260000079870224,
+          "fashion_kid_mean": 35.244425201416014,
+          "fashion_kid_std_across_classes": 22.808204650878906,
+          "generated_feature_diversity": 0.11184930205345153,
+          "relative_feature_coverage": 0.32300000488758085,
+          "class_coverage": 0.8999999761581421,
+          "predicted_class_entropy": 0.9899599720100206,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 10.725616455078125,
+              "generated_feature_diversity": 0.05264192819595337,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.36000001430511475,
+              "generated_pixel_diversity": 5.752166748046875,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.6656172613345929,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 55.845062255859375,
+              "generated_feature_diversity": 0.08201092481613159,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 6.274590492248535,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.9585728866500348,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.9399999976158142,
+              "fashion_kid": 42.139739990234375,
+              "generated_feature_diversity": 0.0694231390953064,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 6.768610954284668,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.7307681536204278,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 6.000335693359375,
+              "generated_feature_diversity": 0.1588854193687439,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.3400000035762787,
+              "generated_pixel_diversity": 6.469903945922852,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.7621273104159186,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 35.22001647949219,
+              "generated_feature_diversity": 0.13583481311798096,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.2199999988079071,
+              "generated_pixel_diversity": 7.058399677276611,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.7715470223180723,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 30.69287109375,
+              "generated_feature_diversity": 0.1516374945640564,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.3799999952316284,
+              "generated_pixel_diversity": 7.440842151641846,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.8626046624037013,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.46000000834465027,
+              "fashion_kid": 32.848121643066406,
+              "generated_feature_diversity": 0.2041880488395691,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.27000001072883606,
+              "generated_pixel_diversity": 7.884237766265869,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.8186095834451832,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.9200000166893005,
+              "fashion_kid": 31.04449462890625,
+              "generated_feature_diversity": 0.0865556001663208,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.2800000011920929,
+              "generated_pixel_diversity": 5.846738815307617,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.85820409236282,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 18.405044555664062,
+              "generated_feature_diversity": 0.12893229722976685,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.30000001192092896,
+              "generated_pixel_diversity": 8.973336219787598,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.8297269717691466,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 89.52294921875,
+              "generated_feature_diversity": 0.048383355140686035,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.33000001311302185,
+              "generated_pixel_diversity": 7.490983486175537,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.8631298249700976,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.8120907769289994,
+          "min_pixel_diversity_ratio": 0.6656172613345929,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.01918855868279934,
+          "inception_kid_subset_std": 1.5944770836995303e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2031,
+          "generation_seconds": 4.295499200001359,
+          "seconds_per_image": 0.004295499200001359
+        }
+      ],
+      "summary": {
+        "class_fidelity": {
+          "mean": 0.9263333410024642,
+          "std": 0.002054805125329488
+        },
+        "fashion_kid_mean": {
+          "mean": 33.69681981404622,
+          "std": 2.481944492462246
+        },
+        "inception_kid": {
+          "mean": 0.01951814318696658,
+          "std": 0.0006514238889926595
+        },
+        "generated_feature_diversity": {
+          "mean": 0.11381012002627056,
+          "std": 0.00152772488274286
+        },
+        "relative_feature_coverage": {
+          "mean": 0.3106666674216588,
+          "std": 0.010208932214155149
+        },
+        "class_coverage": {
+          "mean": 0.9666666587193807,
+          "std": 0.04714046331826277
+        },
+        "predicted_class_entropy": {
+          "mean": 0.9915048810926336,
+          "std": 0.0010981397886166938
+        },
+        "pixel_diversity_ratio": {
+          "mean": 0.8167640083507633,
+          "std": 0.003314798658377335
+        },
+        "min_pixel_diversity_ratio": {
+          "mean": 0.6859100008387004,
+          "std": 0.01482617830511676
+        },
+        "collapsed_class_count": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "seconds_per_image": {
+          "mean": 0.004189604200000758,
+          "std": 0.00015038705943704378
+        }
+      }
+    },
+    "ldm_ddpm1000_g3": {
+      "label": "3 \u00b7 Diffusion latente DDPM 1000 pas, guidance 3",
+      "kind": "ldm",
+      "checkpoint": "checkpoints\\latent_diffusion.pt",
+      "training_seed": 42,
+      "training_epochs": 100,
+      "best_epoch": 100,
+      "training_seconds": 132.32558489999792,
+      "prerequisite_training_seconds": 258.9458510999975,
+      "parameter_count": 1110176,
+      "sampler": {
+        "method": "ddpm",
+        "steps": 1000,
+        "guidance_scale": 3.0
+      },
+      "sample_runs": [
+        {
+          "class_fidelity": 0.8950000047683716,
+          "fashion_kid_mean": 36.05302848815918,
+          "fashion_kid_std_across_classes": 40.016075134277344,
+          "generated_feature_diversity": 0.15775343775749207,
+          "relative_feature_coverage": 0.38299999833106996,
+          "class_coverage": 0.8999999761581421,
+          "predicted_class_entropy": 0.9865375364137912,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 11.011489868164062,
+              "generated_feature_diversity": 0.08963048458099365,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 6.275427341461182,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7261668417637426,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 3.53643798828125,
+              "generated_feature_diversity": 0.08610814809799194,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.46000000834465027,
+              "generated_pixel_diversity": 5.738271713256836,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.876639150770729,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.9399999976158142,
+              "fashion_kid": 7.685791015625,
+              "generated_feature_diversity": 0.08846777677536011,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.49000000953674316,
+              "generated_pixel_diversity": 8.475743293762207,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.9150774537311128,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 5.910758972167969,
+              "generated_feature_diversity": 0.2214205265045166,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.41999998688697815,
+              "generated_pixel_diversity": 6.993738174438477,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.8238327661721813,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.949999988079071,
+              "fashion_kid": 28.668197631835938,
+              "generated_feature_diversity": 0.2212371826171875,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.47999998927116394,
+              "generated_pixel_diversity": 7.6120381355285645,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.8320647208666866,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.75,
+              "fashion_kid": 122.6792221069336,
+              "generated_feature_diversity": 0.2153807282447815,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.23999999463558197,
+              "generated_pixel_diversity": 7.542911052703857,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.874437343187433,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.4300000071525574,
+              "fashion_kid": 9.521137237548828,
+              "generated_feature_diversity": 0.3182312846183777,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.5,
+              "generated_pixel_diversity": 8.573586463928223,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.8901837123554438,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 22.950332641601562,
+              "generated_feature_diversity": 0.07874894142150879,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.23999999463558197,
+              "generated_pixel_diversity": 5.467831611633301,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.8025868118426636,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 49.205467224121094,
+              "generated_feature_diversity": 0.21952742338180542,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.2800000011920929,
+              "generated_pixel_diversity": 9.895208358764648,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.9149686432608539,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 99.3614501953125,
+              "generated_feature_diversity": 0.03878188133239746,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.3700000047683716,
+              "generated_pixel_diversity": 7.249821662902832,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.8353425574243897,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.8491300001375237,
+          "min_pixel_diversity_ratio": 0.7261668417637426,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.02525242418050766,
+          "inception_kid_subset_std": 2.3455817199646845e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2029,
+          "generation_seconds": 28.94507110000268,
+          "seconds_per_image": 0.02894507110000268
+        },
+        {
+          "class_fidelity": 0.8870000004768371,
+          "fashion_kid_mean": 53.643157958984375,
+          "fashion_kid_std_across_classes": 64.11763000488281,
+          "generated_feature_diversity": 0.16441380977630615,
+          "relative_feature_coverage": 0.35300000160932543,
+          "class_coverage": 0.8999999761581421,
+          "predicted_class_entropy": 0.9824682622501202,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.949999988079071,
+              "fashion_kid": 9.551605224609375,
+              "generated_feature_diversity": 0.11355894804000854,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 6.673774242401123,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7722619194759448,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 21.3946533203125,
+              "generated_feature_diversity": 0.0715591311454773,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.5400000214576721,
+              "generated_pixel_diversity": 5.722050666809082,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.8741610519470501,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 8.319671630859375,
+              "generated_feature_diversity": 0.07858389616012573,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.46000000834465027,
+              "generated_pixel_diversity": 8.371804237365723,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.9038557491827331,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 5.114696502685547,
+              "generated_feature_diversity": 0.21426230669021606,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.28999999165534973,
+              "generated_pixel_diversity": 6.953205585479736,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.819058198687793,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.949999988079071,
+              "fashion_kid": 49.21913146972656,
+              "generated_feature_diversity": 0.23376679420471191,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.3700000047683716,
+              "generated_pixel_diversity": 7.690525531768799,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.8406441042435736,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.7599999904632568,
+              "fashion_kid": 132.2019805908203,
+              "generated_feature_diversity": 0.22707372903823853,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.18000000715255737,
+              "generated_pixel_diversity": 7.887515068054199,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.9143867231455404,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.36000001430511475,
+              "fashion_kid": 10.403602600097656,
+              "generated_feature_diversity": 0.3362072706222534,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.5199999809265137,
+              "generated_pixel_diversity": 9.009490013122559,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.9354429794408474,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.949999988079071,
+              "fashion_kid": 30.66919708251953,
+              "generated_feature_diversity": 0.08984589576721191,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.23000000417232513,
+              "generated_pixel_diversity": 5.717220783233643,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.8391929976873319,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 57.43826675415039,
+              "generated_feature_diversity": 0.2344900369644165,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.2800000011920929,
+              "generated_pixel_diversity": 10.330313682556152,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.9552010176941285,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 212.1187744140625,
+              "generated_feature_diversity": 0.04479008913040161,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.3100000023841858,
+              "generated_pixel_diversity": 7.511353969573975,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.8654769629397244,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.8719681704444667,
+          "min_pixel_diversity_ratio": 0.7722619194759448,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.02626565843820572,
+          "inception_kid_subset_std": 1.4993095476256713e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2030,
+          "generation_seconds": 29.49014090000128,
+          "seconds_per_image": 0.02949014090000128
+        },
+        {
+          "class_fidelity": 0.901000002026558,
+          "fashion_kid_mean": 46.24111061096191,
+          "fashion_kid_std_across_classes": 54.64210891723633,
+          "generated_feature_diversity": 0.16350648999214173,
+          "relative_feature_coverage": 0.3530000030994415,
+          "class_coverage": 0.8999999761581421,
+          "predicted_class_entropy": 0.9880156251844375,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.9300000071525574,
+              "fashion_kid": 8.469879150390625,
+              "generated_feature_diversity": 0.13186699151992798,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.3400000035762787,
+              "generated_pixel_diversity": 7.044245719909668,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.8151313669490291,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 19.624755859375,
+              "generated_feature_diversity": 0.058013737201690674,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.5400000214576721,
+              "generated_pixel_diversity": 5.6570634841918945,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.8642329217665119,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.949999988079071,
+              "fashion_kid": 6.69482421875,
+              "generated_feature_diversity": 0.09924566745758057,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 9.036516189575195,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.9756208911426292,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.949999988079071,
+              "fashion_kid": 6.122928619384766,
+              "generated_feature_diversity": 0.22262650728225708,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.4000000059604645,
+              "generated_pixel_diversity": 7.187952041625977,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.8467103380004862,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.949999988079071,
+              "fashion_kid": 16.550315856933594,
+              "generated_feature_diversity": 0.21743279695510864,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.4300000071525574,
+              "generated_pixel_diversity": 7.782436847686768,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.8506908436400603,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.7900000214576721,
+              "fashion_kid": 144.065673828125,
+              "generated_feature_diversity": 0.20585089921951294,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.1899999976158142,
+              "generated_pixel_diversity": 7.2838006019592285,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.8443990923638319,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.47999998927116394,
+              "fashion_kid": 12.525535583496094,
+              "generated_feature_diversity": 0.30972182750701904,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.47999998927116394,
+              "generated_pixel_diversity": 8.648782730102539,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.8979912374396023,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 24.46246337890625,
+              "generated_feature_diversity": 0.0875210165977478,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.1899999976158142,
+              "generated_pixel_diversity": 5.523085594177246,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.8106971782257842,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 68.05964660644531,
+              "generated_feature_diversity": 0.256900429725647,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.28999999165534973,
+              "generated_pixel_diversity": 10.623475074768066,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.9823084288332796,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 155.8350830078125,
+              "generated_feature_diversity": 0.04588502645492554,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.27000001072883606,
+              "generated_pixel_diversity": 7.382421970367432,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.8506210960013494,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.8738403394362564,
+          "min_pixel_diversity_ratio": 0.8106971782257842,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.025791777297854424,
+          "inception_kid_subset_std": 1.2290996664887643e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2031,
+          "generation_seconds": 29.010948800001643,
+          "seconds_per_image": 0.029010948800001643
+        }
+      ],
+      "summary": {
+        "class_fidelity": {
+          "mean": 0.8943333357572555,
+          "std": 0.005734884278160173
+        },
+        "fashion_kid_mean": {
+          "mean": 45.31243235270182,
+          "std": 7.211102374377167
+        },
+        "inception_kid": {
+          "mean": 0.025769953305522602,
+          "std": 0.0004139389087165793
+        },
+        "generated_feature_diversity": {
+          "mean": 0.16189124584197997,
+          "std": 0.0029492257860580092
+        },
+        "relative_feature_coverage": {
+          "mean": 0.363000001013279,
+          "std": 0.014142133727122783
+        },
+        "class_coverage": {
+          "mean": 0.8999999761581421,
+          "std": 0.0
+        },
+        "predicted_class_entropy": {
+          "mean": 0.9856738079494497,
+          "std": 0.0023456099457418787
+        },
+        "pixel_diversity_ratio": {
+          "mean": 0.8649795033394155,
+          "std": 0.011233322986945012
+        },
+        "min_pixel_diversity_ratio": {
+          "mean": 0.7697086464884905,
+          "std": 0.03455656086097921
+        },
+        "collapsed_class_count": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "seconds_per_image": {
+          "mean": 0.029148720266668534,
+          "std": 0.00024291425714750788
+        }
+      }
+    },
+    "ldm_ddim50_g3": {
+      "label": "3 \u00b7 Diffusion latente DDIM 50 pas, guidance 3",
+      "kind": "ldm",
+      "checkpoint": "checkpoints\\latent_diffusion.pt",
+      "training_seed": 42,
+      "training_epochs": 100,
+      "best_epoch": 100,
+      "training_seconds": 132.32558489999792,
+      "prerequisite_training_seconds": 258.9458510999975,
+      "parameter_count": 1110176,
+      "sampler": {
+        "method": "ddim",
+        "steps": 50,
+        "guidance_scale": 3.0
+      },
+      "sample_runs": [
+        {
+          "class_fidelity": 0.8920000046491623,
+          "fashion_kid_mean": 47.32461738586426,
+          "fashion_kid_std_across_classes": 48.69271469116211,
+          "generated_feature_diversity": 0.15604470372200013,
+          "relative_feature_coverage": 0.36099999994039533,
+          "class_coverage": 0.8999999761581421,
+          "predicted_class_entropy": 0.9803546211940638,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 9.54949951171875,
+              "generated_feature_diversity": 0.07558280229568481,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.3700000047683716,
+              "generated_pixel_diversity": 6.627959251403809,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7669603956899634,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 26.8651123046875,
+              "generated_feature_diversity": 0.06691712141036987,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.5,
+              "generated_pixel_diversity": 5.569547176361084,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.8508630038523517,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 0.929534912109375,
+              "generated_feature_diversity": 0.09382361173629761,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.49000000953674316,
+              "generated_pixel_diversity": 8.649513244628906,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.9338383999588149,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 7.460502624511719,
+              "generated_feature_diversity": 0.20928031206130981,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.38999998569488525,
+              "generated_pixel_diversity": 6.894385814666748,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.8121294785547478,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 48.58367919921875,
+              "generated_feature_diversity": 0.2200642228126526,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.38999998569488525,
+              "generated_pixel_diversity": 7.246729850769043,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.792133216245078,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.7599999904632568,
+              "fashion_kid": 137.26986694335938,
+              "generated_feature_diversity": 0.21893107891082764,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.20999999344348907,
+              "generated_pixel_diversity": 7.571283340454102,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.8777264961082513,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.3499999940395355,
+              "fashion_kid": 15.298931121826172,
+              "generated_feature_diversity": 0.32293927669525146,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.4300000071525574,
+              "generated_pixel_diversity": 8.483756065368652,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.880856745396101,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.9399999976158142,
+              "fashion_kid": 30.550613403320312,
+              "generated_feature_diversity": 0.08732384443283081,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.25,
+              "generated_pixel_diversity": 5.526818752288818,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.8112451437959924,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 56.460052490234375,
+              "generated_feature_diversity": 0.2352810502052307,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.27000001072883606,
+              "generated_pixel_diversity": 9.958353042602539,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.9208073687940173,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 140.27838134765625,
+              "generated_feature_diversity": 0.0303037166595459,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.3100000023841858,
+              "generated_pixel_diversity": 6.7411394119262695,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.7767309181034554,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.8423291166498773,
+          "min_pixel_diversity_ratio": 0.7669603956899634,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.02627231366932392,
+          "inception_kid_subset_std": 6.098545668464794e-08,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2029,
+          "generation_seconds": 1.8059515999993891,
+          "seconds_per_image": 0.0018059515999993892
+        },
+        {
+          "class_fidelity": 0.8809999972581863,
+          "fashion_kid_mean": 49.297540473937985,
+          "fashion_kid_std_across_classes": 52.5810661315918,
+          "generated_feature_diversity": 0.15368871092796327,
+          "relative_feature_coverage": 0.37099999487400054,
+          "class_coverage": 0.8999999761581421,
+          "predicted_class_entropy": 0.9793212533530095,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 8.364547729492188,
+              "generated_feature_diversity": 0.08793479204177856,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.38999998569488525,
+              "generated_pixel_diversity": 6.7919206619262695,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7859333409846341,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 42.2403564453125,
+              "generated_feature_diversity": 0.038129448890686035,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.5799999833106995,
+              "generated_pixel_diversity": 5.1380462646484375,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.7849423553186354,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.949999988079071,
+              "fashion_kid": 1.453826904296875,
+              "generated_feature_diversity": 0.09290492534637451,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.4399999976158142,
+              "generated_pixel_diversity": 8.06976318359375,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.8712461067208938,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 5.858551025390625,
+              "generated_feature_diversity": 0.18610668182373047,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.38999998569488525,
+              "generated_pixel_diversity": 6.570873260498047,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.7740210684678022,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 26.106849670410156,
+              "generated_feature_diversity": 0.2302398681640625,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.4399999976158142,
+              "generated_pixel_diversity": 7.733987331390381,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.8453948726352488,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.699999988079071,
+              "fashion_kid": 147.88623046875,
+              "generated_feature_diversity": 0.2237653136253357,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.17000000178813934,
+              "generated_pixel_diversity": 7.057647705078125,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.8181815568631362,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.33000001311302185,
+              "fashion_kid": 23.583036422729492,
+              "generated_feature_diversity": 0.3218080997467041,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.47999998927116394,
+              "generated_pixel_diversity": 8.775273323059082,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.9111245820544657,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.949999988079071,
+              "fashion_kid": 30.644622802734375,
+              "generated_feature_diversity": 0.08473354578018188,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.20000000298023224,
+              "generated_pixel_diversity": 5.625097751617432,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.8256708676193854,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 55.34843063354492,
+              "generated_feature_diversity": 0.23324555158615112,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.27000001072883606,
+              "generated_pixel_diversity": 10.087915420532227,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.9327874614665455,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 151.48895263671875,
+              "generated_feature_diversity": 0.038018882274627686,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 6.994332313537598,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.80590443654129,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.8355206648672038,
+          "min_pixel_diversity_ratio": 0.7740210684678022,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.02600827068090439,
+          "inception_kid_subset_std": 1.1656812404226002e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2030,
+          "generation_seconds": 1.8762768000015058,
+          "seconds_per_image": 0.0018762768000015059
+        },
+        {
+          "class_fidelity": 0.8819999992847443,
+          "fashion_kid_mean": 50.9144790649414,
+          "fashion_kid_std_across_classes": 56.464908599853516,
+          "generated_feature_diversity": 0.15611608028411866,
+          "relative_feature_coverage": 0.33599999994039537,
+          "class_coverage": 0.8999999761581421,
+          "predicted_class_entropy": 0.980202825877933,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 9.047332763671875,
+              "generated_feature_diversity": 0.08610403537750244,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.3199999928474426,
+              "generated_pixel_diversity": 6.912013053894043,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7998299424828177,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 29.57275390625,
+              "generated_feature_diversity": 0.06373482942581177,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.46000000834465027,
+              "generated_pixel_diversity": 5.413532733917236,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.8270285855525047,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 2.249847412109375,
+              "generated_feature_diversity": 0.07644158601760864,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.4300000071525574,
+              "generated_pixel_diversity": 8.417036056518555,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.9087391696053952,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 5.011798858642578,
+              "generated_feature_diversity": 0.19718539714813232,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 6.455260276794434,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.7604023481505214,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 49.28288269042969,
+              "generated_feature_diversity": 0.23967903852462769,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.36000001430511475,
+              "generated_pixel_diversity": 7.427773952484131,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.8119229765268905,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.699999988079071,
+              "fashion_kid": 146.78244018554688,
+              "generated_feature_diversity": 0.2145928144454956,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.20000000298023224,
+              "generated_pixel_diversity": 7.35027551651001,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.8521054204992485,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.3799999952316284,
+              "fashion_kid": 15.12984848022461,
+              "generated_feature_diversity": 0.3258025646209717,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.5099999904632568,
+              "generated_pixel_diversity": 8.65740966796875,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.8988869605548137,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.9300000071525574,
+              "fashion_kid": 28.610977172851562,
+              "generated_feature_diversity": 0.07910895347595215,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.1899999976158142,
+              "generated_pixel_diversity": 5.459505558013916,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.8013646855402742,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 53.28515625,
+              "generated_feature_diversity": 0.23914754390716553,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.2800000011920929,
+              "generated_pixel_diversity": 10.25487232208252,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.9482252697628408,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 170.1717529296875,
+              "generated_feature_diversity": 0.0393640398979187,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.25999999046325684,
+              "generated_pixel_diversity": 7.072943687438965,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.8149622353632158,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.8423467594038522,
+          "min_pixel_diversity_ratio": 0.7604023481505214,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.026141924783587456,
+          "inception_kid_subset_std": 9.149793100959869e-08,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2031,
+          "generation_seconds": 1.9394121000004816,
+          "seconds_per_image": 0.0019394121000004816
+        }
+      ],
+      "summary": {
+        "class_fidelity": {
+          "mean": 0.8850000003973643,
+          "std": 0.004966557872891612
+        },
+        "fashion_kid_mean": {
+          "mean": 49.17887897491455,
+          "std": 1.4679548431382377
+        },
+        "inception_kid": {
+          "mean": 0.026140836377938587,
+          "std": 0.00010779784600050146
+        },
+        "generated_feature_diversity": {
+          "mean": 0.15528316497802735,
+          "std": 0.0011278257671967164
+        },
+        "relative_feature_coverage": {
+          "mean": 0.35599999825159706,
+          "std": 0.014719599722911082
+        },
+        "class_coverage": {
+          "mean": 0.8999999761581421,
+          "std": 0.0
+        },
+        "predicted_class_entropy": {
+          "mean": 0.9799595668083354,
+          "std": 0.00045559009715417573
+        },
+        "pixel_diversity_ratio": {
+          "mean": 0.8400655136403111,
+          "std": 0.0032137014582879573
+        },
+        "min_pixel_diversity_ratio": {
+          "mean": 0.7671279374360956,
+          "std": 0.005561081336550864
+        },
+        "collapsed_class_count": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "seconds_per_image": {
+          "mean": 0.0018738801666671257,
+          "std": 5.4511369784293566e-05
+        }
+      },
+      "human_test": {
+        "answers": 60,
+        "participants": 3,
+        "judged_real_rate": 0.75
+      }
+    },
+    "ldm_ddim10_g3": {
+      "label": "3 \u00b7 Diffusion latente DDIM 10 pas, guidance 3",
+      "kind": "ldm",
+      "checkpoint": "checkpoints\\latent_diffusion.pt",
+      "training_seed": 42,
+      "training_epochs": 100,
+      "best_epoch": 100,
+      "training_seconds": 132.32558489999792,
+      "prerequisite_training_seconds": 258.9458510999975,
+      "parameter_count": 1110176,
+      "sampler": {
+        "method": "ddim",
+        "steps": 10,
+        "guidance_scale": 3.0
+      },
+      "sample_runs": [
+        {
+          "class_fidelity": 0.8920000046491623,
+          "fashion_kid_mean": 50.43487701416016,
+          "fashion_kid_std_across_classes": 47.3034782409668,
+          "generated_feature_diversity": 0.14026715159416198,
+          "relative_feature_coverage": 0.3510000020265579,
+          "class_coverage": 0.8999999761581421,
+          "predicted_class_entropy": 0.9804289656940515,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 14.678695678710938,
+              "generated_feature_diversity": 0.060903072357177734,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.3100000023841858,
+              "generated_pixel_diversity": 6.139559268951416,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7104447428942222,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 52.2030029296875,
+              "generated_feature_diversity": 0.04446148872375488,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.5,
+              "generated_pixel_diversity": 5.053352355957031,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.7720036169840317,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 2.111968994140625,
+              "generated_feature_diversity": 0.07472914457321167,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.49000000953674316,
+              "generated_pixel_diversity": 7.923449993133545,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.8554495096398878,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 8.628349304199219,
+              "generated_feature_diversity": 0.18709158897399902,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.3700000047683716,
+              "generated_pixel_diversity": 6.490168571472168,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.7645143975652138,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 46.59947967529297,
+              "generated_feature_diversity": 0.20764541625976562,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.4099999964237213,
+              "generated_pixel_diversity": 6.8491902351379395,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.7486785351959039,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.6600000262260437,
+              "fashion_kid": 158.20306396484375,
+              "generated_feature_diversity": 0.206557035446167,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.17000000178813934,
+              "generated_pixel_diversity": 6.792293071746826,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.7874194281635647,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.41999998688697815,
+              "fashion_kid": 16.58245849609375,
+              "generated_feature_diversity": 0.30284005403518677,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.5099999904632568,
+              "generated_pixel_diversity": 7.8992085456848145,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.8201639789197119,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.9300000071525574,
+              "fashion_kid": 31.026504516601562,
+              "generated_feature_diversity": 0.07719290256500244,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.20999999344348907,
+              "generated_pixel_diversity": 5.016037940979004,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.7362710092547319,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 0.9700000286102295,
+              "fashion_kid": 63.0413818359375,
+              "generated_feature_diversity": 0.2201228141784668,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.27000001072883606,
+              "generated_pixel_diversity": 9.426628112792969,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.8716409824000503,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 111.27386474609375,
+              "generated_feature_diversity": 0.02112799882888794,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.27000001072883606,
+              "generated_pixel_diversity": 6.061159133911133,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.6983818923140571,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.7764968093331375,
+          "min_pixel_diversity_ratio": 0.6983818923140571,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.02599336951971054,
+          "inception_kid_subset_std": 2.4670518428138166e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2029,
+          "generation_seconds": 0.2952265000058105,
+          "seconds_per_image": 0.0002952265000058105
+        },
+        {
+          "class_fidelity": 0.8940000027418137,
+          "fashion_kid_mean": 53.46357803344726,
+          "fashion_kid_std_across_classes": 53.495052337646484,
+          "generated_feature_diversity": 0.13822659254074096,
+          "relative_feature_coverage": 0.3519999995827675,
+          "class_coverage": 0.8999999761581421,
+          "predicted_class_entropy": 0.9803039882407295,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 13.381561279296875,
+              "generated_feature_diversity": 0.06741338968276978,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.36000001430511475,
+              "generated_pixel_diversity": 6.349031448364258,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7346840086341987,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 73.052490234375,
+              "generated_feature_diversity": 0.026488125324249268,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.5299999713897705,
+              "generated_pixel_diversity": 4.664910316467285,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.712661097731197,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 1.922698974609375,
+              "generated_feature_diversity": 0.07435005903244019,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.4099999964237213,
+              "generated_pixel_diversity": 7.3938517570495605,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.7982718216685114,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 6.634075164794922,
+              "generated_feature_diversity": 0.17074799537658691,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.36000001430511475,
+              "generated_pixel_diversity": 6.263664722442627,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.7378332024960782,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 23.92121124267578,
+              "generated_feature_diversity": 0.2195482850074768,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.4399999976158142,
+              "generated_pixel_diversity": 7.246065139770508,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.7920605573117404,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.7200000286102295,
+              "fashion_kid": 174.89959716796875,
+              "generated_feature_diversity": 0.20867162942886353,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.15000000596046448,
+              "generated_pixel_diversity": 6.344054222106934,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.7354558313434754,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.3499999940395355,
+              "fashion_kid": 25.23303985595703,
+              "generated_feature_diversity": 0.30427271127700806,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.47999998927116394,
+              "generated_pixel_diversity": 8.23629093170166,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.8551627802984086,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 31.499366760253906,
+              "generated_feature_diversity": 0.07507568597793579,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.20000000298023224,
+              "generated_pixel_diversity": 5.069782733917236,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.7441598516846389,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 61.212345123291016,
+              "generated_feature_diversity": 0.21067118644714355,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.25999999046325684,
+              "generated_pixel_diversity": 9.530227661132812,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.881220400513362,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 122.87939453125,
+              "generated_feature_diversity": 0.02502685785293579,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.33000001311302185,
+              "generated_pixel_diversity": 6.111412048339844,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.7041721586142217,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.7695681710295832,
+          "min_pixel_diversity_ratio": 0.7041721586142217,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.026361729949712753,
+          "inception_kid_subset_std": 1.611597753026217e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2030,
+          "generation_seconds": 0.39419310000084806,
+          "seconds_per_image": 0.0003941931000008481
+        },
+        {
+          "class_fidelity": 0.8950000017881393,
+          "fashion_kid_mean": 52.445064544677734,
+          "fashion_kid_std_across_classes": 52.76670837402344,
+          "generated_feature_diversity": 0.14154608249664308,
+          "relative_feature_coverage": 0.3290000021457672,
+          "class_coverage": 0.8999999761581421,
+          "predicted_class_entropy": 0.9831422293119861,
+          "per_class": {
+            "T-shirt/top": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 12.382003784179688,
+              "generated_feature_diversity": 0.07241249084472656,
+              "real_feature_diversity": 0.20146679878234863,
+              "relative_feature_coverage": 0.2800000011920929,
+              "generated_pixel_diversity": 6.422303676605225,
+              "real_pixel_diversity": 8.641853332519531,
+              "pixel_diversity_ratio": 0.7431627718602813,
+              "mode_collapse_flag": false
+            },
+            "Trouser": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 49.8572998046875,
+              "generated_feature_diversity": 0.048605263233184814,
+              "real_feature_diversity": 0.07067286968231201,
+              "relative_feature_coverage": 0.5,
+              "generated_pixel_diversity": 4.867262363433838,
+              "real_pixel_diversity": 6.545762538909912,
+              "pixel_diversity_ratio": 0.7435745391772797,
+              "mode_collapse_flag": false
+            },
+            "Pullover": {
+              "class_fidelity": 0.9900000095367432,
+              "fashion_kid": 4.395965576171875,
+              "generated_feature_diversity": 0.05514627695083618,
+              "real_feature_diversity": 0.15854167938232422,
+              "relative_feature_coverage": 0.38999998569488525,
+              "generated_pixel_diversity": 7.635411262512207,
+              "real_pixel_diversity": 9.262323379516602,
+              "pixel_diversity_ratio": 0.8243516178022601,
+              "mode_collapse_flag": false
+            },
+            "Dress": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 5.950092315673828,
+              "generated_feature_diversity": 0.18097645044326782,
+              "real_feature_diversity": 0.26980501413345337,
+              "relative_feature_coverage": 0.3499999940395355,
+              "generated_pixel_diversity": 6.061178207397461,
+              "real_pixel_diversity": 8.489269256591797,
+              "pixel_diversity_ratio": 0.7139811477520333,
+              "mode_collapse_flag": false
+            },
+            "Coat": {
+              "class_fidelity": 0.9800000190734863,
+              "fashion_kid": 47.00567626953125,
+              "generated_feature_diversity": 0.22901809215545654,
+              "real_feature_diversity": 0.2312932014465332,
+              "relative_feature_coverage": 0.33000001311302185,
+              "generated_pixel_diversity": 7.039332389831543,
+              "real_pixel_diversity": 9.148372650146484,
+              "pixel_diversity_ratio": 0.7694627950817929,
+              "mode_collapse_flag": false
+            },
+            "Sandal": {
+              "class_fidelity": 0.7300000190734863,
+              "fashion_kid": 167.52687072753906,
+              "generated_feature_diversity": 0.19915175437927246,
+              "real_feature_diversity": 0.196186363697052,
+              "relative_feature_coverage": 0.18000000715255737,
+              "generated_pixel_diversity": 6.724008083343506,
+              "real_pixel_diversity": 8.626016616821289,
+              "pixel_diversity_ratio": 0.7795032611264922,
+              "mode_collapse_flag": false
+            },
+            "Shirt": {
+              "class_fidelity": 0.4099999964237213,
+              "fashion_kid": 15.78598403930664,
+              "generated_feature_diversity": 0.3105716109275818,
+              "real_feature_diversity": 0.30805718898773193,
+              "relative_feature_coverage": 0.5400000214576721,
+              "generated_pixel_diversity": 8.12463665008545,
+              "real_pixel_diversity": 9.631255149841309,
+              "pixel_diversity_ratio": 0.8435698695220754,
+              "mode_collapse_flag": false
+            },
+            "Sneaker": {
+              "class_fidelity": 0.9399999976158142,
+              "fashion_kid": 30.268898010253906,
+              "generated_feature_diversity": 0.07028406858444214,
+              "real_feature_diversity": 0.1051453948020935,
+              "relative_feature_coverage": 0.1899999976158142,
+              "generated_pixel_diversity": 4.929821491241455,
+              "real_pixel_diversity": 6.812760353088379,
+              "pixel_diversity_ratio": 0.7236158672463292,
+              "mode_collapse_flag": false
+            },
+            "Bag": {
+              "class_fidelity": 0.9599999785423279,
+              "fashion_kid": 57.425621032714844,
+              "generated_feature_diversity": 0.2190888524055481,
+              "real_feature_diversity": 0.22862225770950317,
+              "relative_feature_coverage": 0.27000001072883606,
+              "generated_pixel_diversity": 9.707477569580078,
+              "real_pixel_diversity": 10.81480598449707,
+              "pixel_diversity_ratio": 0.897609960224498,
+              "mode_collapse_flag": false
+            },
+            "Ankle boot": {
+              "class_fidelity": 1.0,
+              "fashion_kid": 133.85223388671875,
+              "generated_feature_diversity": 0.030205965042114258,
+              "real_feature_diversity": 0.07930326461791992,
+              "relative_feature_coverage": 0.25999999046325684,
+              "generated_pixel_diversity": 6.369784355163574,
+              "real_pixel_diversity": 8.678860664367676,
+              "pixel_diversity_ratio": 0.7339424610554759,
+              "mode_collapse_flag": false
+            }
+          },
+          "pixel_diversity_ratio": 0.7772774290848518,
+          "min_pixel_diversity_ratio": 0.7139811477520333,
+          "collapsed_class_count": 0,
+          "collapsed_classes": [],
+          "inception_kid": 0.026424802839756012,
+          "inception_kid_subset_std": 1.7266602014842647e-07,
+          "inception_kid_subset_size": 1000,
+          "sampling_seed": 2031,
+          "generation_seconds": 0.3722066999980598,
+          "seconds_per_image": 0.00037220669999805977
+        }
+      ],
+      "summary": {
+        "class_fidelity": {
+          "mean": 0.8936666697263718,
+          "std": 0.001247217939483791
+        },
+        "fashion_kid_mean": {
+          "mean": 52.11450653076172,
+          "std": 1.2583610813225174
+        },
+        "inception_kid": {
+          "mean": 0.0262599674363931,
+          "std": 0.00019026364909289012
+        },
+        "generated_feature_diversity": {
+          "mean": 0.14001327554384865,
+          "std": 0.0013670145521112228
+        },
+        "relative_feature_coverage": {
+          "mean": 0.34400000125169755,
+          "std": 0.010614454881953497
+        },
+        "class_coverage": {
+          "mean": 0.8999999761581421,
+          "std": 0.0
+        },
+        "predicted_class_entropy": {
+          "mean": 0.9812917277489225,
+          "std": 0.0013094965615675345
+        },
+        "pixel_diversity_ratio": {
+          "mean": 0.7744474698158575,
+          "std": 0.0034648722230884526
+        },
+        "min_pixel_diversity_ratio": {
+          "mean": 0.7055117328934374,
+          "std": 0.006438428223925419
+        },
+        "collapsed_class_count": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "seconds_per_image": {
+          "mean": 0.0003538754333349062,
+          "std": 4.243130512370301e-05
+        }
+      }
+    }
+  },
+  "human_test": {
+    "participants": 3,
+    "answers": 300,
+    "human_accuracy": 0.54,
+    "definition": "judged_real_rate = share of answers 'vraie' for the images of a source; for generated sources higher is better, real images give the control rate",
+    "excluded_participants": [
+      "Alex",
+      "Alex2"
+    ]
+  }
+}
